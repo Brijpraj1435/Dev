@@ -5,6 +5,8 @@ on:
     branches:
       - main
 
+  workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
@@ -22,16 +24,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
 
       - name: Install Dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Build Site
+      - name: Build Next.js
         run: npm run build
+
+      - name: Verify Export Folder
+        run: |
+          echo "Checking build output..."
+          ls -la
+          ls -la out
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -45,6 +54,13 @@ jobs:
     needs: build
 
     runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+
+    permissions:
+      pages: write
+      id-token: write
 
     steps:
       - name: Deploy
