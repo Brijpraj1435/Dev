@@ -1,0 +1,1 @@
+export default function Stats(){return <section style={{padding:40}}>7+ Years | 20+ Projects</section>}

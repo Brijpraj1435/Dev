@@ -1,0 +1,1 @@
+export default function Projects(){return <section style={{padding:40}}>Featured Projects</section>}

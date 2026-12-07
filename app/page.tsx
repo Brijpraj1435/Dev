@@ -1,0 +1,1 @@
+import Navbar from '../components/Navbar';import Hero from '../components/Hero';import Stats from '../components/Stats';import Projects from '../components/Projects';export default function Page(){return <main className='bg-slate-950 text-white min-h-screen'><Navbar/><Hero/><Stats/><Projects/></main>;}

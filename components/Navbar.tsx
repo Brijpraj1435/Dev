@@ -1,0 +1,1 @@
+"use client"; export default function Navbar(){return <nav style={{padding:20,position:"sticky",top:0}}>BV Portfolio</nav>}
